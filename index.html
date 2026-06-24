@@ -1,953 +1,732 @@
-<!doctype html>
-<html lang="en" class="scroll-smooth">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Asliddin Norboyev | Frontend Architect & Creative Engineer</title>
-    
-    <!-- Google Fonts Typography Pairing -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Asliddin Norboyev | Software Engineer Portfolio</title>
+    <meta name="description" content="Portfolio of Asliddin Norboyev, a professional Software Engineer specializing in modern Web technologies, API development, React/Next.js, and Node.js.">
+    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-    
-    <!-- Tailwind CSS with CDN Configuration -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-      tailwind.config = {
-        theme: {
-          extend: {
-            colors: {
-              brand: {
-                dark: '#090b10',
-                surface: '#0c0f17',
-                card: '#0d121c',
-                border: '#141a26',
-                accent: '#06b6d4',
-              }
-            },
-            fontFamily: {
-              sans: ['Inter', 'sans-serif'],
-              display: ['Plus Jakarta Sans', 'sans-serif'],
-              mono: ['JetBrains Mono', 'monospace'],
-            },
-            animation: {
-              'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-            }
-          }
-        }
-      }
-    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Favicon -->
+    <link rel="icon" href="images/hero/avatar.jpg" type="image/x-icon">
+</head>
+<body>
 
-    <!-- Custom inline styles to support transitions, keyframes, scrollbars -->
-    <style type="text/css">
-      @keyframes fadeIn {
-        from { opacity: 0; transform: translateY(12px); }
-        to { opacity: 1; transform: translateY(0); }
-      }
-      .animate-fade-in {
-        animation: fadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-      }
-      
-      /* Webkit Custom Scrollbar */
-      ::-webkit-scrollbar {
-        width: 8px;
-      }
-      ::-webkit-scrollbar-track {
-        background: #090b10;
-      }
-      ::-webkit-scrollbar-thumb {
-        background: #1f2a3d;
-        border-radius: 9999px;
-      }
-      ::-webkit-scrollbar-thumb:hover {
-        background: #374760;
-      }
+    <!-- Custom Cursor -->
+    <div class="custom-cursor" id="custom-cursor"></div>
+    <div class="custom-cursor-dot" id="custom-cursor-dot"></div>
 
-      .backdrop-blur-nav {
-        backdrop-filter: blur(12px);
-        -webkit-backdrop-filter: blur(12px);
-      }
-    </style>
-  </head>
-  
-  <body class="bg-[#090b10] text-[#f1f3f9] font-sans antialiased selection:bg-cyan-500/35 selection:text-cyan-300 relative overflow-x-hidden">
-    
-    <!-- Background Gradient Grids -->
-    <div class="absolute top-0 left-1/4 w-[35rem] h-[35rem] bg-indigo-600/10 rounded-full blur-[120px] pointer-events-none -z-10"></div>
-    <div class="absolute top-1/4 right-1/4 w-[40rem] h-[40rem] bg-purple-600/10 rounded-full blur-[130px] pointer-events-none -z-10"></div>
-    <div class="absolute bottom-10 left-10 w-[30rem] h-[30rem] bg-cyan-500/5 rounded-full blur-[100px] pointer-events-none -z-10"></div>
-    <div class="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.007)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.007)_1px,transparent_1px)] bg-[size:32px_32px] pointer-events-none -z-10"></div>
+    <!-- Background Grid & Glows -->
+    <div class="bg-grid"></div>
+    <div class="radial-glow glow-1"></div>
+    <div class="radial-glow glow-2"></div>
+    <div class="radial-glow glow-3"></div>
 
-    <!-- Header Navigation Bar -->
-    <header class="sticky top-0 z-50 backdrop-blur-nav bg-[#090b10]/75 border-b border-gray-800/60 transition-all">
-      <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
-        
-        <!-- Logo Branding -->
-        <a href="#" class="flex items-center gap-3 group">
-          <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-cyan-500 to-indigo-500 p-[1px] flex items-center justify-center shadow-lg shadow-cyan-500/15">
-            <div class="w-full h-full rounded-[10px] bg-[#0c0f17] flex items-center justify-center font-bold text-transparent bg-clip-text bg-gradient-to-tr from-cyan-300 to-indigo-300">
-              AN
-            </div>
-          </div>
-          <div class="flex flex-col">
-            <span class="font-bold text-base tracking-tight font-display group-hover:text-cyan-400 transition-colors">
-              Asliddin Norboyev
-            </span>
-            <span class="text-[10px] text-gray-500 font-mono tracking-wider">PORTFOLIO v3</span>
-          </div>
-        </a>
-
-        <!-- Desktop Navigation Items -->
-        <nav class="hidden md:flex items-center gap-8">
-          <a href="#about" class="text-sm font-medium text-gray-300 hover:text-white transition-colors">About</a>
-          <a href="#skills" class="text-sm font-medium text-gray-300 hover:text-white transition-colors">Skills</a>
-          <a href="#projects" class="text-sm font-medium text-gray-300 hover:text-white transition-colors">Projects</a>
-          <a href="#terminal" class="text-sm font-medium text-gray-300 hover:text-white transition-colors flex items-center gap-1">
-            <i data-lucide="terminal" class="w-3.5 h-3.5 text-cyan-400"></i>
-            Terminal
-          </a>
-          <a href="#contact" class="text-sm font-medium text-gray-300 hover:text-white transition-colors">Contact</a>
-        </nav>
-
-        <!-- Right Header Panel Controls (Live Tashkent Clock Status Indicator) -->
-        <div class="hidden lg:flex items-center gap-4">
-          <div class="bg-gray-900/65 border border-gray-800 px-3.5 py-1.5 rounded-full flex items-center gap-2 font-mono text-xs text-gray-400 select-none shadow-inner">
-            <i data-lucide="clock" class="w-3.5 h-3.5 text-cyan-400 animate-pulse"></i>
-            <span>Tashkent:</span>
-            <span id="live-clock" class="text-cyan-300 font-bold tracking-widest">─:─:─</span>
-          </div>
-          <a
-            href="#contact"
-            class="bg-cyan-500/10 hover:bg-cyan-500/20 border border-cyan-500/30 hover:border-cyan-400/60 px-4 py-2 rounded-xl text-xs font-semibold text-cyan-300 tracking-wider shadow-sm transition-all duration-300 cursor-pointer"
-          >
-            HIRE ME
-          </a>
+    <!-- Header / Navbar -->
+    <header class="header" id="header">
+        <div class="nav-container">
+            <a href="#home" class="logo" id="nav-logo">
+                <span class="logo-accent">&lt;</span>Asliddin<span class="logo-accent"> /&gt;</span>
+            </a>
+            <button class="nav-toggle" id="nav-toggle" aria-label="Toggle Menu">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </button>
+            <nav class="nav-menu" id="nav-menu">
+                <ul>
+                    <li><a href="#home" class="nav-link active">Home</a></li>
+                    <li><a href="#about" class="nav-link">About</a></li>
+                    <li><a href="#resume" class="nav-link">Resume</a></li>
+                    <li><a href="#skills" class="nav-link">Skills</a></li>
+                    <li><a href="#portfolio" class="nav-link">Projects</a></li>
+                    <li><a href="#awards" class="nav-link">Awards</a></li>
+                    <li><a href="#contact" class="nav-link">Contact</a></li>
+                </ul>
+            </nav>
+            <a href="tel:+998946092401" class="nav-phone-btn">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                <span>+998 94 609 2401</span>
+            </a>
         </div>
-
-        <!-- Mobile Menu Toggle Button -->
-        <button
-          id="mobile-toggle"
-          class="md:hidden p-2 rounded-lg bg-gray-900/60 border border-gray-800 text-gray-300 hover:text-white hover:bg-gray-800/60 transition-all"
-          aria-label="Toggle navigation menu"
-        >
-          <i data-lucide="menu" class="w-5 h-5"></i>
-        </button>
-      </div>
-
-      <!-- Mobile Navigation Drawer Overlay Menu -->
-      <div
-        id="mobile-menu"
-        class="hidden md:hidden absolute top-20 left-0 w-full bg-[#0a0d15]/95 border-b border-gray-800 backdrop-blur-xl px-6 py-6 flex flex-col gap-5 shadow-2xl"
-      >
-        <a href="#about" class="text-base font-medium text-gray-300 hover:text-white transition-colors mobile-link">About</a>
-        <a href="#skills" class="text-base font-medium text-gray-300 hover:text-white transition-colors mobile-link">Skills</a>
-        <a href="#projects" class="text-base font-medium text-gray-300 hover:text-white transition-colors mobile-link">Projects</a>
-        <a href="#terminal" class="text-base font-medium text-cyan-400 flex items-center gap-1.5 mobile-link">
-          <i data-lucide="terminal" class="w-4 h-4"></i> Terminal Shell
-        </a>
-        <a href="#contact" class="text-base font-medium text-gray-300 hover:text-white transition-colors mobile-link">Contact</a>
-        
-        <div class="border-t border-gray-800/70 pt-4 flex items-center justify-between">
-          <div class="flex items-center gap-2 font-mono text-xs text-gray-500">
-            <i data-lucide="clock" class="w-3.5 h-3.5 text-cyan-400"></i>
-            <span>GMT+5 Time zone</span>
-          </div>
-          <a
-            href="#contact"
-            class="bg-cyan-500/10 border border-cyan-500/30 px-3.5 py-1.5 rounded-lg text-xs font-semibold text-cyan-300 mobile-link"
-          >
-            HIRE ME
-          </a>
-        </div>
-      </div>
     </header>
 
-    <!-- Hero Introduction Screen -->
-    <section id="hero" class="max-w-7xl mx-auto px-6 pt-16 pb-24 md:py-28 flex flex-col items-center text-center relative animate-fade-in">
-      
-      <!-- Glowing available pill badge -->
-      <div class="relative inline-flex items-center gap-2 px-4 py-2 rounded-full bg-cyan-500/5 border border-cyan-500/15 text-cyan-300 font-mono text-xs mb-8 shadow-inner">
-        <span class="w-2 h-2 rounded-full bg-cyan-400 animate-ping absolute left-4"></span>
-        <span class="w-2 h-2 rounded-full bg-cyan-400 relative"></span>
-        <span>Available for Select Contract Services &amp; Full-Time Booking</span>
-      </div>
+    <!-- Main Content -->
+    <main>
 
-      <!-- Typography Display Title -->
-      <h1 class="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight mb-8 font-display">
-        <span class="block text-gray-400 text-lg sm:text-xl font-mono tracking-widest uppercase mb-3 text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-indigo-300">
-          Assalomu Alaykum! I am
-        </span>
-        <span class="block text-transparent bg-clip-text bg-gradient-to-r from-white via-gray-200 to-cyan-400 drop-shadow-sm">
-          Asliddin Norboyev
-        </span>
-      </h1>
+        <!-- Hero Section -->
+        <section class="hero-section" id="home">
+            <canvas id="particle-canvas" class="particle-canvas"></canvas>
+            <div class="section-container hero-container">
+                <div class="hero-content">
+                    <div class="hero-badge" id="hero-badge">
+                        <span class="badge-dot"></span> Available for Remote & Hybrid Work
+                    </div>
+                    <h2 class="hero-greeting">Hi, my name is</h2>
+                    <h1 class="hero-title">Asliddin Norboyev</h1>
+                    <h3 class="hero-subtitle">
+                        I am a <span class="typing-text" id="typing-text"></span><span class="typed-cursor">|</span>
+                    </h3>
+                    <p class="hero-description">
+                        A hardworking and results-driven Software Engineer based in Tashkent, Uzbekistan. I specialize in modern web technologies, full-stack architectures, and high-performance apps. Proficient in JavaScript/TypeScript, React/Next.js, Node.js/Express, and using AI workflows to accelerate product cycles.
+                    </p>
+                    <div class="hero-cta">
+                        <a href="#contact" class="btn btn-primary" id="hero-cta-contact">Let's Connect</a>
+                        <a href="#" class="btn btn-secondary" id="hero-cta-cv">
+                            <span>Download CV</span>
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                        </a>
+                    </div>
+                    <div class="hero-socials">
+                        <a href="https://github.com/asliddinrashidovich" target="_blank" aria-label="GitHub" class="social-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+                        </a>
+                        <a href="https://www.linkedin.com/in/asliddinnorboyev" target="_blank" aria-label="LinkedIn" class="social-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+                        </a>
+                        <a href="https://t.me/asliddin_it_blog" target="_blank" aria-label="Telegram" class="social-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+                        </a>
+                        <a href="https://www.youtube.com/@AsliddinNorboyev_blog" target="_blank" aria-label="YouTube" class="social-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"></path><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon></svg>
+                        </a>
+                        <a href="https://www.instagram.com/asliddin.norboyev_/" target="_blank" aria-label="Instagram" class="social-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+                        </a>
+                    </div>
+                </div>
+                <div class="hero-image-area">
+                    <div class="image-glow-wrapper animate-float">
+                        <div class="avatar-ring ring-1"></div>
+                        <div class="avatar-ring ring-2"></div>
+                        <img src="images/hero/avatar.jpg" alt="Asliddin Norboyev Profile" class="hero-avatar" id="hero-avatar">
+                    </div>
+                </div>
+            </div>
+            <div class="scroll-down-indicator">
+                <a href="#about" aria-label="Scroll Down">
+                    <span class="mouse-icon">
+                        <span class="wheel"></span>
+                    </span>
+                </a>
+            </div>
+        </section>
 
-      <p class="max-w-2xl text-base sm:text-lg text-gray-400 leading-relaxed mb-12">
-        A passionate Frontend Engineer &amp; UI Specialist from Uzbekistan. Designing standard-setting layout models with pristine styling architecture and solid system fidelity.
-      </p>
+        <!-- About Section -->
+        <section class="about-section scroll-reveal" id="about">
+            <div class="section-container">
+                <div class="section-title-wrap">
+                    <span class="section-subtitle">Discovery</span>
+                    <h2 class="section-title">About Me</h2>
+                    <div class="title-bar"></div>
+                </div>
+                <div class="about-grid">
+                    <div class="about-text">
+                        <h3>I am <span class="highlight-text">Asliddin Norboyev Rashidovich</span>, a Software Engineer</h3>
+                        <p>
+                            I was born on January 24, 2006, in a small town in the Zharkurgan district of the Surkhandarya region of the Republic of Uzbekistan. Programming became my passion and career very early, and I've focused entirely on mastering full-stack web architectures and software engineering ever since.
+                        </p>
+                        <p>
+                            Throughout my career, I have proven to be an active team member and a fast learner. I love deep diving into algorithms, building secure APIs, creating intuitive UIs, and working on large-scale databases. I actively utilize modern AI tools to code efficiently and keep quality levels high. I have substantial experience building commercial products, ERP dashboards, payment system integrations, and cross-platform mobile apps.
+                        </p>
+                    </div>
+                    <div class="about-info-box card-glass">
+                        <ul class="about-info-list">
+                            <li>
+                                <span class="info-label">Name:</span>
+                                <span class="info-value">Asliddin Norboyev</span>
+                            </li>
+                            <li>
+                                <span class="info-label">Phone:</span>
+                                <span class="info-value"><a href="tel:+998946092401" class="text-glow">+998 (94) 609 2401</a></span>
+                            </li>
+                            <li>
+                                <span class="info-label">Email:</span>
+                                <span class="info-value"><a href="mailto:asliddinrashidovich7@gmail.com" class="text-glow">asliddinrashidovich7@gmail.com</a></span>
+                            </li>
+                            <li>
+                                <span class="info-label">Age:</span>
+                                <span class="info-value" id="about-age">20</span>
+                            </li>
+                            <li>
+                                <span class="info-label">From:</span>
+                                <span class="info-value">Tashkent, Uzbekistan</span>
+                            </li>
+                            <li>
+                                <span class="info-label">Interests:</span>
+                                <span class="info-value">Algorithms, AI, Big Data, Chess</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
 
-      <!-- CTA Operations links -->
-      <div class="flex flex-col sm:flex-row gap-5 items-center justify-center w-full sm:w-auto">
-        <a
-          href="#projects"
-          class="w-full sm:w-auto bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 text-[#090b10] px-8 py-4 rounded-xl text-sm font-bold tracking-wider inline-flex items-center justify-center gap-2 shadow-lg shadow-cyan-500/15 transition-all duration-300"
-        >
-          Explore Projects
-          <i data-lucide="chevron-right" class="w-4 h-4 stroke-[3px]"></i>
-        </a>
-        <a
-          href="#contact"
-          class="w-full sm:w-auto bg-gray-900 hover:bg-gray-800 border border-gray-800 hover:border-gray-700 px-8 py-4 rounded-xl text-sm font-semibold text-gray-300 hover:text-white inline-flex items-center justify-center gap-2 tracking-wider transition-all duration-300"
-        >
-          Request Booking
-        </a>
-      </div>
+        <!-- Resume / Timeline Section -->
+        <section class="resume-section scroll-reveal" id="resume">
+            <div class="section-container">
+                <div class="section-title-wrap">
+                    <span class="section-subtitle">My Path</span>
+                    <h2 class="section-title">Resume</h2>
+                    <div class="title-bar"></div>
+                </div>
+                <div class="resume-grid">
+                    <!-- Experience Timeline -->
+                    <div class="timeline-container">
+                        <div class="timeline-header">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="timeline-icon"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
+                            <h3>Work Experience</h3>
+                        </div>
+                        <div class="timeline-tree">
+                            <div class="timeline-item">
+                                <div class="timeline-marker"></div>
+                                <div class="timeline-content card-glass">
+                                    <span class="timeline-date">Jan 2026 - Present</span>
+                                    <h4 class="timeline-title">Software Engineer</h4>
+                                    <h5 class="timeline-company">Albaraka Korea <span class="badge badge-remote">Remote</span></h5>
+                                    <p class="timeline-desc">
+                                        Developing ERP, Web, and Mobile apps for Albazaar.com and Albaraka.com (halal E-commerce platforms in South Korea).
+                                    </p>
+                                    <ul class="timeline-bullets">
+                                        <li>Architected front-end applications utilizing React, TypeScript, Zustand, and Zod.</li>
+                                        <li>Implemented addressing APIs (Daum/Kakao) and integrated direct bank transfer and payment systems.</li>
+                                        <li>Developed back-end systems using Node.js & Express, creating scalable REST APIs.</li>
+                                        <li>Boosted codebase stability by writing Jest unit, integration, and E2E tests, raising coverage from 0% to 50%.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-marker"></div>
+                                <div class="timeline-content card-glass">
+                                    <span class="timeline-date">Sep 2025 - Jan 2026</span>
+                                    <h4 class="timeline-title">Frontend Developer</h4>
+                                    <h5 class="timeline-company">Ibrat Digital <span class="badge badge-hybrid">Hybrid</span></h5>
+                                    <p class="timeline-desc">
+                                        Worked on the Salaam Travel ERP platform, one of the largest travel operators in Uzbekistan.
+                                    </p>
+                                    <ul class="timeline-bullets">
+                                        <li>Created responsive UX interfaces using React, TypeScript, and Tailwind CSS.</li>
+                                        <li>Published MVP product within a fast-paced 2-month timeline.</li>
+                                        <li>Utilized Nuqs for URL state management, TanStack Query, and react-i18next for multi-lingual localization.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-marker"></div>
+                                <div class="timeline-content card-glass">
+                                    <span class="timeline-date">May 2025 - Jul 2025</span>
+                                    <h4 class="timeline-title">Fullstack Engineer (Intern)</h4>
+                                    <h5 class="timeline-company">Itransition <span class="badge badge-hybrid">Hybrid</span></h5>
+                                    <p class="timeline-desc">
+                                        Completed comprehensive software training in full-stack JavaScript.
+                                    </p>
+                                    <ul class="timeline-bullets">
+                                        <li>Designed web interfaces and modular architectures.</li>
+                                        <li>Built a functional clone of Google Forms and an interactive presentation creator.</li>
+                                        <li>Tech stack: Node.js, Express, PostgreSQL, React, TypeScript, Material UI, and TanStack Query.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-marker"></div>
+                                <div class="timeline-content card-glass">
+                                    <span class="timeline-date">Feb 2025 - Apr 2025</span>
+                                    <h4 class="timeline-title">Frontend Developer</h4>
+                                    <h5 class="timeline-company">NTD Group <span class="badge badge-hybrid">Hybrid</span></h5>
+                                    <p class="timeline-desc">
+                                        Built and deployed several MVP products with a team of developers.
+                                    </p>
+                                    <ul class="timeline-bullets">
+                                        <li>Developed responsive pages using React, Next.js, and Tailwind CSS.</li>
+                                        <li>Worked on Greenshop, FindEdu, Ashyo, and Tayyor-Biznes MVPs.</li>
+                                        <li>Integrated state management with Zustand and data-fetching with TanStack Query.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
 
-      <!-- Bento dashboard statistics cards representation -->
-      <div class="mt-16 w-full max-w-5xl bg-[#0d121c]/40 border border-gray-800/80 p-5 rounded-2xl shadow-2xl relative">
-        <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-cyan-500 via-indigo-500 to-purple-500 rounded-t-2xl"></div>
-        <div class="flex items-center justify-between pb-4 border-b border-gray-800/80 mb-5">
-          <div class="flex items-center gap-2">
-            <span class="w-3.5 h-3.5 rounded-full bg-rose-500/30 border border-rose-500/60 inline-block"></span>
-            <span class="w-3.5 h-3.5 rounded-full bg-amber-500/30 border border-amber-500/60 inline-block"></span>
-            <span class="w-3.5 h-3.5 rounded-full bg-cyan-500/30 border border-cyan-500/60 inline-block"></span>
-          </div>
-          <span class="text-[11px] font-mono text-gray-500">asliddinnorboyev.uz ─ Dashboard Metrics</span>
+                    <!-- Education Timeline -->
+                    <div class="timeline-container">
+                        <div class="timeline-header">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="timeline-icon"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c0 2 2 3 6 3s6-1 6-3v-5"></path></svg>
+                            <h3>Education</h3>
+                        </div>
+                        <div class="timeline-tree">
+                            <div class="timeline-item">
+                                <div class="timeline-marker"></div>
+                                <div class="timeline-content card-glass">
+                                    <span class="timeline-date">Oct 2024 - May 2025</span>
+                                    <h4 class="timeline-title">Frontend Engineering Course</h4>
+                                    <h5 class="timeline-company">Najot Ta'lim</h5>
+                                    <p class="timeline-desc">
+                                        Intensive 8-month coding bootcamp for web development.
+                                    </p>
+                                    <ul class="timeline-bullets">
+                                        <li>Graduated as the top student in the class, ranking #150 out of 3,000 students overall.</li>
+                                        <li>Achieved a perfect score of 100/100 multiple times in monthly exams.</li>
+                                        <li>Awarded graduation certificate for excellence.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-marker"></div>
+                                <div class="timeline-content card-glass">
+                                    <span class="timeline-date">Sep 2024 - Present</span>
+                                    <h4 class="timeline-title">Bachelor in Economics (Part-time)</h4>
+                                    <h5 class="timeline-company">Tashkent State University of Economics</h5>
+                                    <p class="timeline-desc">
+                                        Combining part-time academic studies with practical engineering workflows.
+                                    </p>
+                                    <ul class="timeline-bullets">
+                                        <li>Scored 170.9/189 in DTM national exams, ranking 2nd out of 3,000 applicants.</li>
+                                        <li>Current Cumulative GPA: 4.25 / 4.5.</li>
+                                        <li>Participating in university laboratories focusing on economic models and analytics.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section class="skills-section scroll-reveal" id="skills">
+            <div class="section-container">
+                <div class="section-title-wrap">
+                    <span class="section-subtitle">Proficiencies</span>
+                    <h2 class="section-title">Skills & Technologies</h2>
+                    <div class="title-bar"></div>
+                </div>
+                <div class="skills-filter">
+                    <button class="skills-filter-btn active" data-skill-cat="all">All</button>
+                    <button class="skills-filter-btn" data-skill-cat="frontend">Frontend</button>
+                    <button class="skills-filter-btn" data-skill-cat="backend">Backend</button>
+                    <button class="skills-filter-btn" data-skill-cat="tools">Tools & Testing</button>
+                </div>
+                <div class="skills-grid" id="skills-grid">
+                    <!-- Languages & Frameworks -->
+                    <div class="skill-card card-glass" data-cat="frontend">
+                        <div class="skill-icon-wrap">
+                            <span class="skill-glow-circle react-glow"></span>
+                            <span class="skill-icon">React JS</span>
+                        </div>
+                        <h4>React JS</h4>
+                        <div class="skill-bar-bg"><div class="skill-bar-fill" style="width: 95%"></div></div>
+                    </div>
+                    <div class="skill-card card-glass" data-cat="frontend">
+                        <div class="skill-icon-wrap">
+                            <span class="skill-glow-circle nextjs-glow"></span>
+                            <span class="skill-icon">Next.js</span>
+                        </div>
+                        <h4>Next.js</h4>
+                        <div class="skill-bar-bg"><div class="skill-bar-fill" style="width: 90%"></div></div>
+                    </div>
+                    <div class="skill-card card-glass" data-cat="backend">
+                        <div class="skill-icon-wrap">
+                            <span class="skill-glow-circle nodejs-glow"></span>
+                            <span class="skill-icon">Node JS</span>
+                        </div>
+                        <h4>Node.js</h4>
+                        <div class="skill-bar-bg"><div class="skill-bar-fill" style="width: 88%"></div></div>
+                    </div>
+                    <div class="skill-card card-glass" data-cat="backend">
+                        <div class="skill-icon-wrap">
+                            <span class="skill-glow-circle nodejs-glow"></span>
+                            <span class="skill-icon">Express</span>
+                        </div>
+                        <h4>Express.js</h4>
+                        <div class="skill-bar-bg"><div class="skill-bar-fill" style="width: 90%"></div></div>
+                    </div>
+                    <div class="skill-card card-glass" data-cat="frontend">
+                        <div class="skill-icon-wrap">
+                            <span class="skill-glow-circle ts-glow"></span>
+                            <span class="skill-icon">TS</span>
+                        </div>
+                        <h4>TypeScript</h4>
+                        <div class="skill-bar-bg"><div class="skill-bar-fill" style="width: 85%"></div></div>
+                    </div>
+                    <div class="skill-card card-glass" data-cat="frontend">
+                        <div class="skill-icon-wrap">
+                            <span class="skill-glow-circle js-glow"></span>
+                            <span class="skill-icon">JS</span>
+                        </div>
+                        <h4>JavaScript</h4>
+                        <div class="skill-bar-bg"><div class="skill-bar-fill" style="width: 95%"></div></div>
+                    </div>
+                    <div class="skill-card card-glass" data-cat="backend">
+                        <div class="skill-icon-wrap">
+                            <span class="skill-glow-circle mongo-glow"></span>
+                            <span class="skill-icon">MongoDB</span>
+                        </div>
+                        <h4>MongoDB</h4>
+                        <div class="skill-bar-bg"><div class="skill-bar-fill" style="width: 82%"></div></div>
+                    </div>
+                    <div class="skill-card card-glass" data-cat="backend">
+                        <div class="skill-icon-wrap">
+                            <span class="skill-glow-circle pg-glow"></span>
+                            <span class="skill-icon">SQL</span>
+                        </div>
+                        <h4>PostgreSQL</h4>
+                        <div class="skill-bar-bg"><div class="skill-bar-fill" style="width: 80%"></div></div>
+                    </div>
+                    <div class="skill-card card-glass" data-cat="frontend">
+                        <div class="skill-icon-wrap">
+                            <span class="skill-glow-circle vue-glow"></span>
+                            <span class="skill-icon">Vue / Nuxt</span>
+                        </div>
+                        <h4>Vue / Nuxt</h4>
+                        <div class="skill-bar-bg"><div class="skill-bar-fill" style="width: 75%"></div></div>
+                    </div>
+                    <div class="skill-card card-glass" data-cat="tools">
+                        <div class="skill-icon-wrap">
+                            <span class="skill-glow-circle jest-glow"></span>
+                            <span class="skill-icon">Jest / Cypress</span>
+                        </div>
+                        <h4>Jest / Cypress</h4>
+                        <div class="skill-bar-bg"><div class="skill-bar-fill" style="width: 85%"></div></div>
+                    </div>
+                    <div class="skill-card card-glass" data-cat="frontend">
+                        <div class="skill-icon-wrap">
+                            <span class="skill-glow-circle tailwind-glow"></span>
+                            <span class="skill-icon">Tailwind</span>
+                        </div>
+                        <h4>Tailwind CSS</h4>
+                        <div class="skill-bar-bg"><div class="skill-bar-fill" style="width: 95%"></div></div>
+                    </div>
+                    <div class="skill-card card-glass" data-cat="tools">
+                        <div class="skill-icon-wrap">
+                            <span class="skill-glow-circle git-glow"></span>
+                            <span class="skill-icon">Git / CI</span>
+                        </div>
+                        <h4>Git & GitHub</h4>
+                        <div class="skill-bar-bg"><div class="skill-bar-fill" style="width: 90%"></div></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Portfolio / Projects Section -->
+        <section class="portfolio-section scroll-reveal" id="portfolio">
+            <div class="section-container">
+                <div class="section-title-wrap">
+                    <span class="section-subtitle">Portfolio</span>
+                    <h2 class="section-title">My Works</h2>
+                    <div class="title-bar"></div>
+                </div>
+                <div class="portfolio-filter">
+                    <button class="portfolio-filter-btn active" data-filter="all">All Works</button>
+                    <button class="portfolio-filter-btn" data-filter="commercial">Commercial/Logistics</button>
+                    <button class="portfolio-filter-btn" data-filter="frontend">Frontend/Next.js</button>
+                    <button class="portfolio-filter-btn" data-filter="fullstack">Fullstack/Node.js</button>
+                </div>
+                <div class="portfolio-grid" id="portfolio-grid">
+                    <!-- Project 1: Omon Logistics -->
+                    <div class="portfolio-item card-glass" data-groups='["commercial", "frontend"]' data-id="omon">
+                        <div class="project-img-wrapper">
+                            <div class="project-overlay">
+                                <span class="overlay-btn">View Details</span>
+                            </div>
+                            <div class="project-svg-placeholder omon-bg">
+                                <span class="proj-logo">OMON LOGISTICS</span>
+                                <span class="proj-tech">Next.js • Tailwind • CRM</span>
+                            </div>
+                        </div>
+                        <div class="project-info">
+                            <span class="project-tag">Logistics ERP & Landing</span>
+                            <h4>Omon Logistics</h4>
+                            <p>Cargo management dashboard and commercial platform for international tracking.</p>
+                        </div>
+                    </div>
+
+                    <!-- Project 2: Monito -->
+                    <div class="portfolio-item card-glass" data-groups='["frontend"]' data-id="monito">
+                        <div class="project-img-wrapper">
+                            <div class="project-overlay">
+                                <span class="overlay-btn">View Details</span>
+                            </div>
+                            <div class="project-svg-placeholder monito-bg">
+                                <span class="proj-logo">MONITO</span>
+                                <span class="proj-tech">React • Zustand • Tailwind</span>
+                            </div>
+                        </div>
+                        <div class="project-info">
+                            <span class="project-tag">E-Commerce UI</span>
+                            <h4>Monito Store</h4>
+                            <p>Modern pet adoption and shop web application featuring filter parameters.</p>
+                        </div>
+                    </div>
+
+                    <!-- Project 3: Greenshop -->
+                    <div class="portfolio-item card-glass" data-groups='["frontend"]' data-id="greenshop">
+                        <div class="project-img-wrapper">
+                            <div class="project-overlay">
+                                <span class="overlay-btn">View Details</span>
+                            </div>
+                            <div class="project-svg-placeholder greenshop-bg">
+                                <span class="proj-logo">GREENSHOP</span>
+                                <span class="proj-tech">Next.js • Context API • MUI</span>
+                            </div>
+                        </div>
+                        <div class="project-info">
+                            <span class="project-tag">Shopping Platform</span>
+                            <h4>Greenshop E-commerce</h4>
+                            <p>Plant shop MVP with full cart flows, secure checkout pages, and range filters.</p>
+                        </div>
+                    </div>
+
+                    <!-- Project 4: Telegram Clone -->
+                    <div class="portfolio-item card-glass" data-groups='["frontend", "fullstack"]' data-id="telegram">
+                        <div class="project-img-wrapper">
+                            <div class="project-overlay">
+                                <span class="overlay-btn">View Details</span>
+                            </div>
+                            <div class="project-svg-placeholder telegram-bg">
+                                <span class="proj-logo">TELEGRAM CLONE</span>
+                                <span class="proj-tech">React • Socket.IO • WebRTC</span>
+                            </div>
+                        </div>
+                        <div class="project-info">
+                            <span class="project-tag">Instant Messaging App</span>
+                            <h4>Telegram Clone</h4>
+                            <p>Web chat platform utilizing WebSockets for instant message synchronization.</p>
+                        </div>
+                    </div>
+
+                    <!-- Project 5: Salaam Travel -->
+                    <div class="portfolio-item card-glass" data-groups='["commercial", "frontend"]' data-id="salaam">
+                        <div class="project-img-wrapper">
+                            <div class="project-overlay">
+                                <span class="overlay-btn">View Details</span>
+                            </div>
+                            <div class="project-svg-placeholder salaam-bg">
+                                <span class="proj-logo">SALAAM TRAVEL</span>
+                                <span class="proj-tech">React • TanStack Query • Shadcn</span>
+                            </div>
+                        </div>
+                        <div class="project-info">
+                            <span class="project-tag">Enterprise ERP</span>
+                            <h4>Salaam Travel Dashboard</h4>
+                            <p>Comprehensive ticket reservation and customer management platform.</p>
+                        </div>
+                    </div>
+
+                    <!-- Project 6: YouTube Clone -->
+                    <div class="portfolio-item card-glass" data-groups='["frontend"]' data-id="youtube">
+                        <div class="project-img-wrapper">
+                            <div class="project-overlay">
+                                <span class="overlay-btn">View Details</span>
+                            </div>
+                            <div class="project-svg-placeholder youtube-bg">
+                                <span class="proj-logo">YOUTUBE LITE</span>
+                                <span class="proj-tech">React • RapidAPI • CSS3</span>
+                            </div>
+                        </div>
+                        <div class="project-info">
+                            <span class="project-tag">Video Streaming UI</span>
+                            <h4>YouTube Lite</h4>
+                            <p>Fast video aggregator utilizing API integrations to retrieve channel feeds.</p>
+                        </div>
+                    </div>
+
+                    <!-- Project 7: Book Shopping -->
+                    <div class="portfolio-item card-glass" data-groups='["frontend"]' data-id="book">
+                        <div class="project-img-wrapper">
+                            <div class="project-overlay">
+                                <span class="overlay-btn">View Details</span>
+                            </div>
+                            <div class="project-svg-placeholder book-bg">
+                                <span class="proj-logo">BOOK STORE</span>
+                                <span class="proj-tech">React • Redux Toolkit</span>
+                            </div>
+                        </div>
+                        <div class="project-info">
+                            <span class="project-tag">Web Store</span>
+                            <h4>Book Shopping</h4>
+                            <p>Interactive catalog featuring filters, ratings, and order details.</p>
+                        </div>
+                    </div>
+
+                    <!-- Project 8: FindEdu -->
+                    <div class="portfolio-item card-glass" data-groups='["frontend"]' data-id="findedu">
+                        <div class="project-img-wrapper">
+                            <div class="project-overlay">
+                                <span class="overlay-btn">View Details</span>
+                            </div>
+                            <div class="project-svg-placeholder findedu-bg">
+                                <span class="proj-logo">FIND EDU</span>
+                                <span class="proj-tech">Next.js • Responsive Grid</span>
+                            </div>
+                        </div>
+                        <div class="project-info">
+                            <span class="project-tag">Search Engine MVP</span>
+                            <h4>FindEdu Platform</h4>
+                            <p>Aggregator for finding higher education courses and institutes in Uzbekistan.</p>
+                        </div>
+                    </div>
+
+                    <!-- Project 9: Tayyor Biznes -->
+                    <div class="portfolio-item card-glass" data-groups='["frontend"]' data-id="tayyor">
+                        <div class="project-img-wrapper">
+                            <div class="project-overlay">
+                                <span class="overlay-btn">View Details</span>
+                            </div>
+                            <div class="project-svg-placeholder tayyor-bg">
+                                <span class="proj-logo">TAYYOR BIZNES</span>
+                                <span class="proj-tech">React • CSS Modules</span>
+                            </div>
+                        </div>
+                        <div class="project-info">
+                            <span class="project-tag">Business Plans portal</span>
+                            <h4>Tayyor Biznes Reja</h4>
+                            <p>Business plans directory for local entrepreneurs looking for investment templates.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Awards / Certificates Section -->
+        <section class="awards-section scroll-reveal" id="awards">
+            <div class="section-container">
+                <div class="section-title-wrap">
+                    <span class="section-subtitle">Excellence</span>
+                    <h2 class="section-title">Awards & Achievements</h2>
+                    <div class="title-bar"></div>
+                </div>
+                <div class="awards-slider-container">
+                    <div class="award-card card-glass">
+                        <div class="award-badge-icon">🏆</div>
+                        <h3>Finalist of the Republican Mathematics Olympiad</h3>
+                        <span class="award-date">2023 Stage Finalist</span>
+                        <p class="award-desc">
+                            Participated in the Republican Mathematics Olympiad organized by PDP University and IT Park in 2023. Selected to the national finals stage among top math minds. I also hold several awards from local chess tournaments.
+                        </p>
+                    </div>
+                    <div class="award-card card-glass">
+                        <div class="award-badge-icon">🎓</div>
+                        <h3>Najot Ta'lim Top Frontend Scholar</h3>
+                        <span class="award-date">Graduation Award</span>
+                        <p class="award-desc">
+                            Completed the intensive 8-month Frontend engineering course, achieving perfect exam metrics (100/100 monthly exam scores) and finishing #1 in class rankings.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section class="contact-section scroll-reveal" id="contact">
+            <div class="section-container">
+                <div class="section-title-wrap">
+                    <span class="section-subtitle">Get in Touch</span>
+                    <h2 class="section-title">Contact Me</h2>
+                    <div class="title-bar"></div>
+                </div>
+                <div class="contact-grid">
+                    <div class="contact-details">
+                        <h3>Let's build something exceptional together</h3>
+                        <p>Feel free to reach out to discuss job offers, project opportunities, or technical collaborations. I'll get back to you within 24 hours.</p>
+                        <div class="contact-methods">
+                            <div class="contact-item">
+                                <div class="contact-icon-box">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                                </div>
+                                <div class="contact-text-box">
+                                    <h4>Email Address</h4>
+                                    <a href="mailto:asliddinrashidovich7@gmail.com">asliddinrashidovich7@gmail.com</a>
+                                </div>
+                            </div>
+                            <div class="contact-item">
+                                <div class="contact-icon-box">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                                </div>
+                                <div class="contact-text-box">
+                                    <h4>Phone / Telegram</h4>
+                                    <a href="tel:+998946092401">+998 (94) 609 2401</a>
+                                </div>
+                            </div>
+                            <div class="contact-item">
+                                <div class="contact-icon-box">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                                </div>
+                                <div class="contact-text-box">
+                                    <h4>Office Address</h4>
+                                    <span>Choshtepa, Tashkent, Uzbekistan</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="contact-form-wrap card-glass">
+                        <form id="contact-form" class="contact-form" autocomplete="off">
+                            <div class="form-group">
+                                <label for="form-name">Name</label>
+                                <input type="text" id="form-name" required placeholder="Your full name">
+                            </div>
+                            <div class="form-group">
+                                <label for="form-email">Email</label>
+                                <input type="email" id="form-email" required placeholder="Your email address">
+                            </div>
+                            <div class="form-group">
+                                <label for="form-subject">Subject</label>
+                                <input type="text" id="form-subject" required placeholder="Subject of your message">
+                            </div>
+                            <div class="form-group">
+                                <label for="form-message">Message</label>
+                                <textarea id="form-message" required rows="5" placeholder="Write your message..."></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary w-full" id="form-submit">
+                                <span>Send Message</span>
+                            </button>
+                            <div class="form-status" id="form-status"></div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-top">
+                <a href="#home" class="logo">
+                    <span class="logo-accent">&lt;</span>Asliddin<span class="logo-accent"> /&gt;</span>
+                </a>
+                <p>Developing high-quality digital experiences with elegant animations and robust architectures.</p>
+            </div>
+            <div class="footer-divider"></div>
+            <div class="footer-bottom">
+                <p class="copyright">&copy; 2026 Asliddin Norboyev. All rights reserved.</p>
+                <div class="footer-socials">
+                    <a href="https://github.com/asliddinrashidovich" target="_blank" aria-label="GitHub"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg></a>
+                    <a href="https://www.linkedin.com/in/asliddinnorboyev" target="_blank" aria-label="LinkedIn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg></a>
+                    <a href="https://t.me/asliddin_it_blog" target="_blank" aria-label="Telegram"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg></a>
+                </div>
+            </div>
         </div>
-
-        <div class="grid grid-cols-2 lg:grid-cols-3 gap-6 text-left">
-          <div class="p-4 rounded-xl bg-gray-900/40 border border-gray-800/75 hover:border-cyan-500/30 hover:bg-gray-900/60 transition-all group">
-            <div className="flex items-center justify-between mb-2 flex">
-              <span className="text-gray-500 font-mono text-[10px] uppercase tracking-wider block">Years Experience</span>
-            </div>
-            <div class="text-2xl font-bold tracking-tight text-white mt-1">3+ Years</div>
-          </div>
-          
-          <div class="p-4 rounded-xl bg-gray-900/40 border border-gray-800/75 hover:border-cyan-500/30 hover:bg-gray-900/60 transition-all group">
-            <div className="flex items-center justify-between mb-2 flex">
-              <span class="text-gray-500 font-mono text-[10px] uppercase tracking-wider block">Completed Works</span>
-            </div>
-            <div class="text-2xl font-bold tracking-tight text-white mt-1">40+ Projects</div>
-          </div>
-
-          <div class="p-4 rounded-xl bg-gray-900/40 border border-gray-800/75 hover:border-cyan-500/30 hover:bg-gray-900/60 transition-all group col-span-2 lg:col-span-1">
-            <div className="flex items-center justify-between mb-2 flex">
-              <span class="text-gray-500 font-mono text-[10px] uppercase tracking-wider block">Code Commits</span>
-            </div>
-            <div class="text-2xl font-bold tracking-tight text-white mt-1">150+ Open</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Professional Bio Section -->
-    <section id="about" class="max-w-7xl mx-auto px-6 py-20 border-t border-gray-800/50">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-        
-        <!-- Left Side Bio Text -->
-        <div class="lg:col-span-7">
-          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-cyan-500/5 border border-cyan-500/20 text-cyan-400 text-xs font-mono mb-5 uppercase tracking-wider">
-            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Professional Overview
-          </div>
-          <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight mb-6 font-display text-white">
-            Developing Web Layouts <br>With Pixel Precision
-          </h2>
-          <p class="text-gray-400 leading-relaxed mb-6 text-sm sm:text-base">
-            Asliddin Norboyev specializes in creating high-performance modular components, seamless animation states, and fully responsive layouts. Based in Tashkent, Uzbekistan, we bridge the gap between creative visual designs and powerful, performant, and standard-compliant software.
-          </p>
-          <p class="text-gray-300 font-medium border-l-2 border-cyan-500 pl-4 py-1 italic mb-8 bg-gray-900/30 p-2.5 rounded-r-lg">
-            "We construct layouts that behave exactly as designed under all responsive breakpoints."
-          </p>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div class="flex items-center gap-3">
-              <div class="w-9 h-9 rounded-lg bg-indigo-500/5 border border-indigo-500/20 flex items-center justify-center text-cyan-400">
-                <i data-lucide="map-pin" class="w-4 h-4"></i>
-              </div>
-              <div class="flex flex-col">
-                <span class="text-xs text-gray-400">Based in</span>
-                <span class="text-xs text-gray-200 font-medium font-mono">Tashkent, Uzbekistan</span>
-              </div>
-            </div>
-            <div class="flex items-center gap-3">
-              <div class="w-9 h-9 rounded-lg bg-indigo-500/5 border border-indigo-500/20 flex items-center justify-center text-cyan-400">
-                <i data-lucide="mail" class="w-4 h-4"></i>
-              </div>
-              <div class="flex flex-col">
-                <span class="text-xs text-gray-400">Inquiry Link</span>
-                <span class="text-xs text-gray-200 font-medium font-mono">asliddinrashidovich7@gmail.com</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Right Side visual Bento cards representation -->
-        <div class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 gap-5">
-          <div class="p-5 rounded-2xl bg-gradient-to-br from-indigo-950/20 to-indigo-900/10 border border-indigo-500/10 flex flex-col justify-between h-[160px] shadow-lg">
-            <i data-lucide="graduation-cap" class="w-7 h-7 text-indigo-400"></i>
-            <div>
-              <h4 class="text-sm font-semibold text-white mb-1">Education</h4>
-              <p class="text-xs text-gray-400 leading-relaxed">Tashkent University of Information Technologies courses &amp; certifications.</p>
-            </div>
-          </div>
-
-          <div class="p-5 rounded-2xl bg-gradient-to-br from-cyan-950/20 to-cyan-900/10 border border-cyan-500/10 flex flex-col justify-between h-[160px] shadow-lg">
-            <i data-lucide="code-2" class="w-7 h-7 text-cyan-400"></i>
-            <div>
-              <h4 class="text-sm font-semibold text-white mb-1">Technical Focus</h4>
-              <p class="text-xs text-gray-400 leading-relaxed font-sans">Functional modular React components, hooks state, and responsive styling patterns.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Interactive Technical Skills Segment -->
-    <section id="skills" class="max-w-7xl mx-auto px-6 py-20 border-t border-gray-800/50">
-      <div class="flex flex-col md:flex-row md:items-end justify-between mb-12">
-        <div>
-          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-cyan-500/5 border border-cyan-500/20 text-cyan-400 text-xs font-mono mb-5 uppercase tracking-wider">
-            <i data-lucide="cpu" class="w-4 h-4"></i> Technical Capabilities
-          </div>
-          <h2 class="text-3xl font-bold tracking-tight text-white mb-3 font-display">
-            Engineering Skills
-          </h2>
-          <p class="text-gray-400 text-sm max-w-xl">
-            Select filtering categories below to preview verified proficiency percentages.
-          </p>
-        </div>
-
-        <!-- Interactive Categories Filters -->
-        <div class="flex flex-wrap items-center gap-2 mt-6 md:mt-0 bg-[#0c1017] p-1.5 rounded-xl border border-gray-800" id="skills-filters">
-          <button data-filter="all" class="px-4 py-2 rounded-lg text-xs font-semibold uppercase tracking-wider transition-all duration-300 bg-gradient-to-r from-cyan-500 to-indigo-600 text-[#090b10] font-bold shadow-md shadow-indigo-500/15 filter-btn">All</button>
-          <button data-filter="frontend" class="px-4 py-2 rounded-lg text-xs font-semibold uppercase tracking-wider transition-all duration-300 text-gray-400 hover:text-white hover:bg-gray-800/60 filter-btn">Frontend</button>
-          <button data-filter="backend" class="px-4 py-2 rounded-lg text-xs font-semibold uppercase tracking-wider transition-all duration-300 text-gray-400 hover:text-white hover:bg-gray-800/60 filter-btn">Backend</button>
-          <button data-filter="tools" class="px-4 py-2 rounded-lg text-xs font-semibold uppercase tracking-wider transition-all duration-300 text-gray-400 hover:text-white hover:bg-gray-800/60 filter-btn">Tools</button>
-        </div>
-      </div>
-
-      <!-- Skills Grid Container -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5" id="skills-grid">
-        
-        <!-- Skill 1 -->
-        <div class="p-5 rounded-xl bg-gray-900/30 border border-gray-800/80 hover:border-cyan-500/30 hover:bg-gray-900/60 shadow-inner group transition-all duration-300 flex flex-col justify-between skill-card" data-category="frontend">
-          <div class="flex items-center justify-between mb-4">
-            <div class="w-9 h-9 rounded-lg bg-gray-800/50 flex items-center justify-center group-hover:bg-cyan-500/15 transition-all">
-              <i data-lucide="code-2" class="w-4 h-4 text-cyan-400"></i>
-            </div>
-            <span class="text-[10px] font-mono uppercase text-cyan-300 font-bold bg-cyan-400/10 border border-cyan-400/20 px-2 py-0.5 rounded-md">Expert</span>
-          </div>
-          <h3 class="text-sm font-semibold text-gray-200 group-hover:text-white transition-colors mb-4 truncate">HTML5 &amp; Semantic layouts</h3>
-          <div>
-            <div class="flex items-center justify-between text-[11px] font-mono text-gray-500 mb-1.5">
-              <span>Standard specs</span>
-              <span class="text-cyan-400 font-bold">98%</span>
-            </div>
-            <div class="w-full bg-gray-800 h-1 rounded-full overflow-hidden">
-              <div class="bg-gradient-to-r from-cyan-500 to-indigo-505 h-full rounded-full w-[98%]"></div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Skill 2 -->
-        <div class="p-5 rounded-xl bg-gray-900/30 border border-gray-800/80 hover:border-cyan-500/30 hover:bg-gray-900/60 shadow-inner group transition-all duration-300 flex flex-col justify-between skill-card" data-category="frontend">
-          <div class="flex items-center justify-between mb-4">
-            <div class="w-9 h-9 rounded-lg bg-gray-800/50 flex items-center justify-center group-hover:bg-cyan-500/15 transition-all">
-              <i data-lucide="sparkles" class="w-4 h-4 text-cyan-400"></i>
-            </div>
-            <span class="text-[10px] font-mono uppercase text-cyan-300 font-bold bg-cyan-400/10 border border-cyan-400/20 px-2 py-0.5 rounded-md">Expert</span>
-          </div>
-          <h3 class="text-sm font-semibold text-gray-200 group-hover:text-white transition-colors mb-4 truncate">CSS3 &amp; Tailwind Engine</h3>
-          <div>
-            <div class="flex items-center justify-between text-[11px] font-mono text-gray-500 mb-1.5">
-              <span>Layout Speed</span>
-              <span class="text-cyan-400 font-bold">97%</span>
-            </div>
-            <div class="w-full bg-gray-800 h-1 rounded-full overflow-hidden">
-              <div class="bg-gradient-to-r from-cyan-500 to-indigo-505 h-full rounded-full w-[97%]"></div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Skill 3 -->
-        <div class="p-5 rounded-xl bg-gray-900/30 border border-gray-800/80 hover:border-cyan-500/30 hover:bg-gray-900/60 shadow-inner group transition-all duration-300 flex flex-col justify-between skill-card" data-category="frontend">
-          <div class="flex items-center justify-between mb-4">
-            <div class="w-9 h-9 rounded-lg bg-gray-800/50 flex items-center justify-center group-hover:bg-cyan-500/15 transition-all">
-              <i data-lucide="cpu" class="w-4 h-4 text-cyan-400"></i>
-            </div>
-            <span class="text-[10px] font-mono uppercase text-cyan-300 font-bold bg-cyan-400/10 border border-cyan-400/20 px-2 py-0.5 rounded-md">Expert</span>
-          </div>
-          <h3 class="text-sm font-semibold text-gray-200 group-hover:text-white transition-colors mb-4 truncate">ES6+ &amp; TypeScript Core</h3>
-          <div>
-            <div class="flex items-center justify-between text-[11px] font-mono text-gray-500 mb-1.5">
-              <span>Engine logic</span>
-              <span class="text-cyan-400 font-bold">93%</span>
-            </div>
-            <div class="w-full bg-gray-800 h-1 rounded-full overflow-hidden">
-              <div class="bg-gradient-to-r from-cyan-500 to-indigo-505 h-full rounded-full w-[93%]"></div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Skill 4 -->
-        <div class="p-5 rounded-xl bg-gray-900/30 border border-gray-800/80 hover:border-cyan-500/30 hover:bg-gray-900/60 shadow-inner group transition-all duration-300 flex flex-col justify-between skill-card" data-category="frontend">
-          <div class="flex items-center justify-between mb-4">
-            <div class="w-9 h-9 rounded-lg bg-gray-800/50 flex items-center justify-center group-hover:bg-cyan-500/15 transition-all">
-              <i data-lucide="layers" class="w-4 h-4 text-cyan-400"></i>
-            </div>
-            <span class="text-[10px] font-mono uppercase text-cyan-300 font-bold bg-cyan-400/10 border border-cyan-400/20 px-2 py-0.5 rounded-md">Advanced</span>
-          </div>
-          <h3 class="text-sm font-semibold text-gray-200 group-hover:text-white transition-colors mb-4 truncate">React &amp; Next.js ecosystem</h3>
-          <div>
-            <div class="flex items-center justify-between text-[11px] font-mono text-gray-500 mb-1.5">
-              <span>Frameworks specs</span>
-              <span class="text-cyan-400 font-bold">92%</span>
-            </div>
-            <div class="w-full bg-gray-800 h-1 rounded-full overflow-hidden">
-              <div class="bg-gradient-to-r from-cyan-500 to-indigo-505 h-full rounded-full w-[92%]"></div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Skill 5 -->
-        <div class="p-5 rounded-xl bg-gray-900/30 border border-gray-800/80 hover:border-cyan-500/30 hover:bg-gray-900/60 shadow-inner group transition-all duration-300 flex flex-col justify-between skill-card" data-category="backend">
-          <div class="flex items-center justify-between mb-4">
-            <div class="w-9 h-9 rounded-lg bg-gray-800/50 flex items-center justify-center group-hover:bg-cyan-500/15 transition-all">
-              <i data-lucide="terminal" class="w-4 h-4 text-cyan-400"></i>
-            </div>
-            <span class="text-[10px] font-mono uppercase text-cyan-300 font-bold bg-cyan-400/10 border border-cyan-400/20 px-2 py-0.5 rounded-md">Intermediate</span>
-          </div>
-          <h3 class="text-sm font-semibold text-gray-200 group-hover:text-white transition-colors mb-4 truncate">Node.js &amp; Express APIs</h3>
-          <div>
-            <div class="flex items-center justify-between text-[11px] font-mono text-gray-500 mb-1.5">
-              <span>Backend APIs</span>
-              <span class="text-cyan-400 font-bold">75%</span>
-            </div>
-            <div class="w-full bg-gray-800 h-1 rounded-full overflow-hidden">
-              <div class="bg-gradient-to-r from-cyan-500 to-indigo-505 h-full rounded-full w-[75%]"></div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Skill 6 -->
-        <div class="p-5 rounded-xl bg-gray-900/30 border border-gray-800/80 hover:border-cyan-500/30 hover:bg-gray-900/60 shadow-inner group transition-all duration-300 flex flex-col justify-between skill-card" data-category="backend">
-          <div class="flex items-center justify-between mb-4">
-            <div class="w-9 h-9 rounded-lg bg-gray-800/50 flex items-center justify-center group-hover:bg-cyan-500/15 transition-all">
-              <i data-lucide="layers" class="w-4 h-4 text-cyan-400"></i>
-            </div>
-            <span class="text-[10px] font-mono uppercase text-cyan-300 font-bold bg-cyan-400/10 border border-cyan-400/20 px-2 py-0.5 rounded-md">Intermediate</span>
-          </div>
-          <h3 class="text-sm font-semibold text-gray-200 group-hover:text-white transition-colors mb-4 truncate">SaaS Databases &amp; Pipelines</h3>
-          <div>
-            <div class="flex items-center justify-between text-[11px] font-mono text-gray-500 mb-1.5">
-              <span>Queries handling</span>
-              <span class="text-cyan-400 font-bold">70%</span>
-            </div>
-            <div class="w-full bg-gray-800 h-1 rounded-full overflow-hidden">
-              <div class="bg-gradient-to-r from-cyan-500 to-indigo-505 h-full rounded-full w-[70%]"></div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Skill 7 -->
-        <div class="p-5 rounded-xl bg-gray-900/30 border border-gray-800/80 hover:border-cyan-500/30 hover:bg-gray-900/60 shadow-inner group transition-all duration-300 flex flex-col justify-between skill-card" data-category="tools">
-          <div class="flex items-center justify-between mb-4">
-            <div class="w-9 h-9 rounded-lg bg-gray-800/50 flex items-center justify-center group-hover:bg-cyan-500/15 transition-all">
-              <i data-lucide="github" class="w-4 h-4 text-cyan-400"></i>
-            </div>
-            <span class="text-[10px] font-mono uppercase text-cyan-300 font-bold bg-cyan-400/10 border border-cyan-400/20 px-2 py-0.5 rounded-md">Expert</span>
-          </div>
-          <h3 class="text-sm font-semibold text-gray-200 group-hover:text-white transition-colors mb-4 truncate">Git &amp; Collaborative Dev</h3>
-          <div>
-            <div class="flex items-center justify-between text-[11px] font-mono text-gray-500 mb-1.5">
-              <span>Sourcing management</span>
-              <span class="text-cyan-400 font-bold">92%</span>
-            </div>
-            <div class="w-full bg-gray-800 h-1 rounded-full overflow-hidden">
-              <div class="bg-gradient-to-r from-cyan-500 to-indigo-505 h-full rounded-full w-[92%]"></div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Skill 8 -->
-        <div class="p-5 rounded-xl bg-gray-900/30 border border-gray-800/80 hover:border-cyan-500/30 hover:bg-gray-900/60 shadow-inner group transition-all duration-300 flex flex-col justify-between skill-card" data-category="tools">
-          <div class="flex items-center justify-between mb-4">
-            <div class="w-9 h-9 rounded-lg bg-gray-800/50 flex items-center justify-center group-hover:bg-cyan-500/15 transition-all">
-              <i data-lucide="layers" class="w-4 h-4 text-cyan-400"></i>
-            </div>
-            <span class="text-[10px] font-mono uppercase text-cyan-300 font-bold bg-cyan-400/10 border border-cyan-400/20 px-2 py-0.5 rounded-md">Advanced</span>
-          </div>
-          <h3 class="text-sm font-semibold text-gray-200 group-hover:text-white transition-colors mb-4 truncate">Figma UI Mockup Prototyping</h3>
-          <div>
-            <div class="flex items-center justify-between text-[11px] font-mono text-gray-500 mb-1.5">
-              <span>Visual mapping</span>
-              <span class="text-cyan-400 font-bold">85%</span>
-            </div>
-            <div class="w-full bg-gray-800 h-1 rounded-full overflow-hidden">
-              <div class="bg-gradient-to-r from-cyan-500 to-indigo-505 h-full rounded-full w-[85%]"></div>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- Selected Production Showcase Grid -->
-    <section id="projects" class="max-w-7xl mx-auto px-6 py-20 border-t border-gray-800/50 animate-fade-in">
-      <div class="mb-12">
-        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-cyan-500/5 border border-cyan-500/20 text-cyan-400 text-xs font-mono mb-5 uppercase tracking-wider">
-          <i data-lucide="layers" class="w-4 h-4"></i> Selected Productions
-        </div>
-        <h2 class="text-3xl font-bold tracking-tight text-white mb-3 font-display">
-          Handcrafted Web Applications
-        </h2>
-        <p class="text-gray-400 text-sm max-w-xl">
-          Review some of our specialized layouts, responsive dashboards, and interactive digital items.
-        </p>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-        
-        <!-- Project Card 1  -->
-        <div class="group rounded-2xl overflow-hidden bg-gray-900/30 border border-gray-800/80 hover:border-indigo-500/30 hover:bg-gray-900/60 shadow-xl transition-all duration-300 flex flex-col justify-between">
-          <div>
-            <div class="relative aspect-video w-full overflow-hidden bg-gray-950">
-              <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=700&q=80" alt="EducateUz Preview" class="object-cover w-full h-full opacity-80 group-hover:opacity-100 group-hover:scale-[1.02] transition-all duration-500">
-              <div class="absolute top-4 left-4 bg-gray-900/90 border border-gray-800 backdrop-blur px-3 py-1 rounded-lg text-[10px] font-mono uppercase text-cyan-300 font-bold">Full-Stack</div>
-            </div>
-            <div class="p-6">
-              <h3 class="text-lg font-bold text-white group-hover:text-cyan-300 transition-colors mb-3">EducateUz - E-Learning Interactive School</h3>
-              <p class="text-xs text-gray-400 leading-relaxed mb-5">An educational web portal designed for Uzbek programming students with syntax highlighting, automated checking of task quizzes, and personal dark student cabinets.</p>
-              <div class="flex flex-wrap items-center gap-1.5">
-                <span class="text-[10px] bg-gray-800/85 text-gray-400 px-2.5 py-1 rounded-md font-mono">React</span>
-                <span class="text-[10px] bg-gray-800/85 text-gray-400 px-2.5 py-1 rounded-md font-mono">Node.js</span>
-                <span class="text-[10px] bg-gray-800/85 text-gray-400 px-2.5 py-1 rounded-md font-mono">Express</span>
-                <span class="text-[10px] bg-gray-800/85 text-gray-400 px-2.5 py-1 rounded-md font-mono">MongoDB</span>
-              </div>
-            </div>
-          </div>
-          <div class="px-6 pb-6 pt-2 border-t border-gray-800/40 flex items-center gap-4">
-            <a href="#" class="text-xs font-semibold text-cyan-400 hover:text-cyan-300 inline-flex items-center gap-1.5 transition-colors">
-              <i data-lucide="external-link" class="w-3.5 h-3.5"></i> Live Preview
-            </a>
-            <a href="https://github.com/asliddinnorboyev" target="_blank" class="text-xs font-semibold text-gray-400 hover:text-white inline-flex items-center gap-1.5 transition-colors ml-auto">
-              <i data-lucide="github" class="w-3.5 h-3.5"></i> Source Code
-            </a>
-          </div>
-        </div>
-
-        <!-- Project Card 2 -->
-        <div class="group rounded-2xl overflow-hidden bg-gray-900/30 border border-gray-800/80 hover:border-indigo-500/30 hover:bg-gray-900/60 shadow-xl transition-all duration-300 flex flex-col justify-between">
-          <div>
-            <div class="relative aspect-video w-full overflow-hidden bg-gray-950">
-              <img src="https://images.unsplash.com/photo-1531403009284-440f080d1e12?auto=format&fit=crop&w=700&q=80" alt="Uzbek Devs Portal Preview" class="object-cover w-full h-full opacity-80 group-hover:opacity-100 group-hover:scale-[1.02] transition-all duration-500">
-              <div class="absolute top-4 left-4 bg-gray-900/90 border border-gray-800 backdrop-blur px-3 py-1 rounded-lg text-[10px] font-mono uppercase text-cyan-300 font-bold">Frontend</div>
-            </div>
-            <div class="p-6">
-              <h3 class="text-lg font-bold text-white group-hover:text-cyan-300 transition-colors mb-3">Uzbek Devs Portal &amp; Documentation</h3>
-              <p class="text-xs text-gray-400 leading-relaxed mb-5">A fast resources portal for programmers in Uzbekistan. Implemented with clean responsive layouts, rich documentation viewports, and interactive search parameters.</p>
-              <div class="flex flex-wrap items-center gap-1.5">
-                <span class="text-[10px] bg-gray-800/85 text-gray-400 px-2.5 py-1 rounded-md font-mono">TypeScript</span>
-                <span class="text-[10px] bg-gray-800/85 text-gray-400 px-2.5 py-1 rounded-md font-mono">Next.js</span>
-                <span class="text-[10px] bg-gray-800/85 text-gray-400 px-2.5 py-1 rounded-md font-mono">Tailwind CSS</span>
-              </div>
-            </div>
-          </div>
-          <div class="px-6 pb-6 pt-2 border-t border-gray-800/40 flex items-center gap-4">
-            <a href="https://asliddinnorboyev.uz/" class="text-xs font-semibold text-cyan-400 hover:text-cyan-300 inline-flex items-center gap-1.5 transition-colors">
-              <i data-lucide="external-link" class="w-3.5 h-3.5"></i> Live Preview
-            </a>
-            <a href="https://github.com/asliddinnorboyev" target="_blank" class="text-xs font-semibold text-gray-400 hover:text-white inline-flex items-center gap-1.5 transition-colors ml-auto">
-              <i data-lucide="github" class="w-3.5 h-3.5"></i> Source Code
-            </a>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- Sandbox Command Line Terminal Frame Section -->
-    <section id="terminal" class="max-w-7xl mx-auto px-6 py-20 border-t border-gray-800/50">
-      <div class="mb-12">
-        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-cyan-500/5 border border-cyan-500/20 text-cyan-400 text-xs font-mono mb-5 uppercase tracking-wider">
-          <i data-lucide="terminal" class="w-4 h-4"></i> Interactive Sand Space
-        </div>
-        <h2 class="text-3xl font-bold tracking-tight text-white mb-3 font-display">
-          Portfolio Shell Terminal Console
-        </h2>
-        <p class="text-gray-400 text-sm max-w-xl font-sans">
-          Click the query pills below or type command requests directly inside the terminal interface to fetch credentials!
-        </p>
-      </div>
-
-      <!-- Main Shell Mock Frame -->
-      <div class="shadow-2xl rounded-2xl bg-[#06080d] border border-gray-800/80 overflow-hidden">
-        
-        <!-- Frame toolbar menu -->
-        <div class="bg-[#0b0e16] border-b border-gray-800/80 px-5 py-3.5 flex items-center justify-between">
-          <div class="flex items-center gap-2">
-            <span class="w-3 h-3 rounded-full bg-rose-500/40 border border-rose-500/60 inline-block"></span>
-            <span class="w-3 h-3 rounded-full bg-amber-500/40 border border-amber-500/60 inline-block"></span>
-            <span class="w-3 h-3 rounded-full bg-cyan-500/40 border border-cyan-500/60 inline-block"></span>
-          </div>
-          <span class="text-[11px] font-mono text-gray-500">guest@asliddinnorboyev.uz ─ bash ─ Interactive Terminal v3</span>
-        </div>
-
-        <!-- CLI Output Area -->
-        <div class="p-6 font-mono text-xs sm:text-sm h-[260px] overflow-y-auto flex flex-col gap-4 text-gray-300" id="terminal-history">
-          <div class="flex flex-col gap-1.5">
-            <div class="flex items-center gap-2">
-              <span class="text-indigo-400 font-bold">guest@asliddinnorboyev.uz:~$</span>
-              <span class="text-white">system --init</span>
-            </div>
-            <div class="text-cyan-300 whitespace-pre-line leading-relaxed pb-3">
-              Welcome to Asliddin Norboyev Portfolio Terminal. Type 'help' to begin exploring credentials.
-            </div>
-          </div>
-        </div>
-
-        <!-- Quick selection queries pills -->
-        <div class="px-6 py-4 bg-[#0a0d15]/50 border-t border-gray-800/60 flex flex-wrap items-center gap-2 select-none">
-          <span class="text-[10px] font-mono uppercase text-gray-500 mr-2">Query Pills:</span>
-          <button data-cmd="info" class="bg-gray-900 hover:bg-gray-800 border border-gray-800 text-cyan-400 hover:text-cyan-300 px-3 py-1.5 rounded-lg text-xs font-mono transition-transform active:scale-95 cursor-pointer pill-cmd">/info</button>
-          <button data-cmd="skills" class="bg-gray-900 hover:bg-gray-800 border border-gray-800 text-cyan-400 hover:text-cyan-300 px-3 py-1.5 rounded-lg text-xs font-mono transition-transform active:scale-95 cursor-pointer pill-cmd">/skills</button>
-          <button data-cmd="projects" class="bg-gray-900 hover:bg-gray-800 border border-gray-800 text-cyan-400 hover:text-cyan-300 px-3 py-1.5 rounded-lg text-xs font-mono transition-transform active:scale-95 cursor-pointer pill-cmd">/projects</button>
-          <button data-cmd="contact" class="bg-gray-900 hover:bg-gray-800 border border-gray-800 text-cyan-400 hover:text-cyan-300 px-3 py-1.5 rounded-lg text-xs font-mono transition-transform active:scale-95 cursor-pointer pill-cmd">/contact</button>
-          <button data-cmd="clear" class="bg-gray-900 hover:bg-gray-800 border border-gray-800 text-cyan-400 hover:text-cyan-300 px-3 py-1.5 rounded-lg text-xs font-mono transition-transform active:scale-95 cursor-pointer pill-cmd">/clear</button>
-        </div>
-
-        <!-- Input command form bar -->
-        <form id="terminal-form" class="flex items-center gap-3 px-6 py-4 bg-[#090b10] border-t border-gray-800/80">
-          <span class="text-indigo-400 font-mono text-xs sm:text-sm font-bold">guest@asliddinnorboyev.uz:~$</span>
-          <input
-            id="terminal-input"
-            type="text"
-            placeholder="Type command (e.g. 'help') and press enter..."
-            class="flex-1 bg-transparent border-none outline-none text-white placeholder-gray-600 font-mono text-xs sm:text-sm"
-            autocomplete="off"
-          />
-        </form>
-      </div>
-    </section>
-
-    <!-- Experience Chronologies Timeline Section -->
-    <section id="experience" class="max-w-7xl mx-auto px-6 py-20 border-t border-gray-800/50">
-      <h2 class="text-3xl font-bold tracking-tight text-white mb-10 text-center font-display">
-        My Professional Career Road Map
-      </h2>
-      <div class="max-w-4xl mx-auto pl-6 border-l-2 border-gray-800/80 flex flex-col gap-10">
-        
-        <!-- Experience Node 1 -->
-        <div class="relative group">
-          <div class="absolute -left-[31px] top-1.5 w-4 h-4 bg-[#090b10] border-2 border-cyan-500 rounded-full group-hover:bg-cyan-400 transition-all duration-300"></div>
-          <span class="text-[10px] font-mono font-bold tracking-widest text-[#090b10] bg-cyan-400 px-2.5 py-0.5 rounded-full inline-block mb-3 uppercase">2024 - Present</span>
-          <h3 class="text-lg font-bold text-white mb-1 group-hover:text-cyan-300 transition-colors">
-            Lead Frontend Engineer &amp; Designer – <span class="text-xs font-mono text-indigo-400 font-semibold">Freelance Services</span>
-          </h3>
-          <p class="text-xs sm:text-sm text-gray-400 leading-relaxed max-w-2xl font-sans">
-            Designing bespoke layouts and custom responsive portfolios for global clients, using performance-optimized utility grids.
-          </p>
-        </div>
-
-        <!-- Experience Node 1.5 -->
-        <div class="relative group">
-          <div class="absolute -left-[31px] top-1.5 w-4 h-4 bg-[#090b10] border-2 border-cyan-500 rounded-full group-hover:bg-cyan-400 transition-all duration-300"></div>
-          <span class="text-[10px] font-mono font-bold tracking-widest text-[#090b10] bg-cyan-400 px-2.5 py-0.5 rounded-full inline-block mb-3 uppercase">2023 - 2024</span>
-          <h3 class="text-lg font-bold text-white mb-1 group-hover:text-cyan-300 transition-colors">
-            Senior Layouter – <span class="text-xs font-mono text-indigo-400 font-semibold">Uzbek Devs Community Portal</span>
-          </h3>
-          <p class="text-xs sm:text-sm text-gray-400 leading-relaxed max-w-2xl font-sans">
-            Created user layouts, organized resource indexes, and localized tutorials for programming student hubs.
-          </p>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- Interactive Contact Form Box -->
-    <section id="contact" class="max-w-7xl mx-auto px-6 py-20 border-t border-gray-800/50 animate-fade-in">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
-        <div class="lg:col-span-5">
-          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-cyan-500/5 border border-cyan-500/20 text-cyan-400 text-xs font-mono mb-5 uppercase tracking-wider">
-            <i data-lucide="phone" class="w-4 h-4"></i> Message Desk
-          </div>
-          <h2 class="text-3xl font-extrabold tracking-tight text-white mb-5 font-display">
-            Let us coordinate a custom project!
-          </h2>
-          <p class="text-gray-400 text-sm leading-relaxed mb-10">
-            Submit an inquiry details below. We reply to authentic requests immediately with customized project parameters.
-          </p>
-
-          <div class="flex flex-col gap-4">
-            <div class="flex items-center gap-4 p-4 rounded-xl bg-gray-900/20 border border-gray-800/85">
-              <div class="w-10 h-10 rounded-lg bg-cyan-500/5 border border-cyan-500/10 flex items-center justify-center text-cyan-400 font-bold font-mono">@</div>
-              <div>
-                <h4 class="text-xs text-gray-500">Direct Email Address</h4>
-                <p class="text-xs sm:text-sm text-gray-200 font-mono">asliddinrashidovich7@gmail.com</p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="lg:col-span-7" id="contact-form-container">
-          <form id="contact-form" class="p-8 rounded-2xl bg-[#0c0f17] border border-gray-800/80 shadow-2xl relative">
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-5">
-              <div class="flex flex-col gap-1.5">
-                <label for="contact-name" class="text-xs font-mono text-gray-400 uppercase tracking-widest font-semibold">Your Name *</label>
-                <input
-                  id="contact-name"
-                  type="text"
-                  required
-                  placeholder="e.g. Asliddin"
-                  class="bg-[#090b10] border border-gray-800 focus:border-cyan-500/60 outline-none text-white p-4 rounded-xl text-sm font-medium transition-all"
-                />
-              </div>
-
-              <div class="flex flex-col gap-1.5">
-                <label for="contact-email" class="text-xs font-mono text-gray-400 uppercase tracking-widest font-semibold">Email Address *</label>
-                <input
-                  id="contact-email"
-                  type="email"
-                  required
-                  placeholder="e.g. mail@domain.com"
-                  class="bg-[#090b10] border border-gray-800 focus:border-cyan-500/60 outline-none text-white p-4 rounded-xl text-sm font-medium transition-all"
-                />
-              </div>
-            </div>
-
-            <div class="flex flex-col gap-1.5 mb-5">
-              <label for="contact-subject" class="text-xs font-mono text-gray-400 uppercase tracking-widest font-semibold">Inquiry Subject</label>
-              <input
-                id="contact-subject"
-                type="text"
-                placeholder="e.g. Business Layout / Portfolio Coding Contract"
-                class="bg-[#090b10] border border-gray-800 focus:border-cyan-500/60 outline-none text-white p-4 rounded-xl text-sm font-medium transition-all"
-              />
-            </div>
-
-            <div class="flex flex-col gap-1.5 mb-6">
-              <label for="contact-message" class="text-xs font-mono text-gray-400 uppercase tracking-widest font-semibold">Message Detail *</label>
-              <textarea
-                id="contact-message"
-                required
-                rows="4"
-                placeholder="Diagnostic descriptions..."
-                class="bg-[#090b10] border border-gray-800 focus:border-cyan-500/60 outline-none text-white p-4 rounded-xl text-sm font-medium transition-all resize-none"
-              ></textarea>
-            </div>
-
-            <button
-              type="submit"
-              class="w-full bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 text-[#090b10] py-4 rounded-xl text-sm font-bold tracking-wider inline-flex items-center justify-center gap-2 transform active:scale-[0.98] transition-all cursor-pointer shadow-lg"
-            >
-              Send Secure Proposal
-              <i data-lucide="send" class="w-4 h-4 stroke-[2.5px]"></i>
-            </button>
-          </form>
-        </div>
-      </div>
-    </section>
-
-    <!-- Global Footer Part -->
-    <footer class="bg-[#06080d]/90 border-t border-gray-800/80 pt-16 pb-8 text-sm text-gray-500 font-sans">
-      <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-12 gap-8 mb-12 animate-fade-in">
-        <div class="md:col-span-6">
-          <span class="font-bold text-base tracking-tight text-white block mb-4 font-display">
-            Asliddin Norboyev
-          </span>
-          <p class="max-w-xs text-xs text-gray-500 leading-relaxed mb-6">
-            Creative responsive specifications, reliable layout codebases, and customer interfaces based out of Tashkent, Uzbekistan.
-          </p>
-          <div class="flex items-center gap-5 text-xs">
-            <a href="https://github.com/asliddinnorboyev" target="_blank" class="hover:text-cyan-400 transition-colors">GitHub</a>
-            <a href="https://t.me/asliddin_norboyev" target="_blank" class="hover:text-cyan-400 transition-colors">Telegram</a>
-            <a href="https://linkedin.com" target="_blank" class="hover:text-cyan-400 transition-colors">LinkedIn</a>
-            <a href="https://instagram.com" target="_blank" class="hover:text-cyan-400 transition-colors">Instagram</a>
-          </div>
-        </div>
-
-        <div class="md:col-span-6 md:text-right flex flex-col justify-between">
-          <span class="text-xs font-mono text-gray-500 block">asliddinrashidovich7@gmail.com</span>
-          <span class="text-xs text-gray-600 block mt-4">&copy; <span id="current-year">2026</span> Asliddin Norboyev. UTC+5 Samarkand Time Zone Standard.</span>
-        </div>
-      </div>
     </footer>
 
-    <!-- Lucide Icons CDN Script -->
-    <script src="https://unpkg.com/lucide@latest"></script>
-    <script>
-      // Initialize Lucide vector icons
-      lucide.createIcons();
-
-      // Current Year Dynamic Populate
-      document.getElementById('current-year').textContent = new Date().getFullYear();
-
-      // GMT+5 Uzbekistan Live Clock Core Counter
-      function updateLiveClock() {
-        const options = {
-          timeZone: "Asia/Tashkent",
-          hour: "2-digit",
-          minute: "2-digit",
-          second: "2-digit",
-          hour12: false
-        };
-        const formatter = new Intl.DateTimeFormat("en-US", options);
-        document.getElementById('live-clock').textContent = formatter.format(new Date());
-      }
-      setInterval(updateLiveClock, 1000);
-      updateLiveClock();
-
-      // Mobile Hamburguer Toggle Management
-      const mobileToggle = document.getElementById('mobile-toggle');
-      const mobileMenu = document.getElementById('mobile-menu');
-      if (mobileToggle && mobileMenu) {
-        mobileToggle.addEventListener('click', () => {
-          mobileMenu.classList.toggle('hidden');
-        });
-        
-        // Hide mobile links on navigation click
-        document.querySelectorAll('.mobile-link').forEach(link => {
-          link.addEventListener('click', () => {
-            mobileMenu.classList.add('hidden');
-          });
-        });
-      }
-
-      // technical Skills categories Filtering Logic
-      const filterBtns = document.querySelectorAll('.filter-btn');
-      const skillCards = document.querySelectorAll('.skill-card');
-      
-      filterBtns.forEach(btn => {
-        btn.addEventListener('click', () => {
-          // Update active status buttons
-          filterBtns.forEach(b => b.className = "px-4 py-2 rounded-lg text-xs font-semibold uppercase tracking-wider transition-all duration-300 text-gray-400 hover:text-white hover:bg-gray-800/60 filter-btn");
-          btn.className = "px-4 py-2 rounded-lg text-xs font-semibold uppercase tracking-wider transition-all duration-300 bg-gradient-to-r from-cyan-500 to-indigo-600 text-[#090b10] font-bold shadow-md shadow-indigo-500/15 filter-btn";
-          
-          const filter = btn.getAttribute('data-filter');
-          skillCards.forEach(card => {
-            const category = card.getAttribute('data-category');
-            if (filter === 'all' || category === filter) {
-              card.style.display = 'flex';
-            } else {
-              card.style.display = 'none';
-            }
-          });
-        });
-      });
-
-      // Sandbox terminal Commands Handling Logic
-      const terminalForm = document.getElementById('terminal-form');
-      const terminalInput = document.getElementById('terminal-input');
-      const terminalHistory = document.getElementById('terminal-history');
-
-      function appendTerminalLog(cmd, text) {
-        const divBox = document.createElement('div');
-        divBox.className = "flex flex-col gap-1.5";
-        
-        const promptLine = document.createElement('div');
-        promptLine.className = "flex items-center gap-2";
-        promptLine.innerHTML = `<span class="text-indigo-400 font-bold">guest@asliddinnorboyev.uz:~$</span><span class="text-white">${cmd}</span>`;
-        
-        const outputLine = document.createElement('div');
-        outputLine.className = "text-cyan-300/90 whitespace-pre-line leading-relaxed pb-3 border-b border-gray-900/60";
-        outputLine.textContent = text;
-        
-        divBox.appendChild(promptLine);
-        divBox.appendChild(outputLine);
-        terminalHistory.appendChild(divBox);
-        terminalHistory.scrollTop = terminalHistory.scrollHeight;
-      }
-
-      function executeCommand(rawCmd) {
-        const cmd = rawCmd.trim().toLowerCase();
-        if(!cmd) return;
-        
-        let output = "";
-        switch (cmd) {
-          case 'help':
-            output = "Available Commands:\n- info      : Visual brief bio description of Asliddin Norboyev\n- skills    : Technical engineering specifications stack\n- projects  : Active responsive production works list\n- contact   : Personal mail direct inquiry link\n- clear     : Flush shell dialog log buffer";
-            break;
-          case 'info':
-            output = "Asliddin Norboyev - Frontend Architect & Creative Engineer based in Tashkent, Uzbekistan. Passionate developer of modular components, responsive containers and micro-animations.";
-            break;
-          case 'skills':
-            output = "Core Stack Capabilities:\n- Frontend: React, Next.js, ES6 JavaScript, Core TypeScript, Tailwind CSS\n- Backend : Node.js, Express, Basic SaaS DB\n- Devops  : Git/GitHub, Vite Orchestrations";
-            break;
-          case 'projects':
-            output = "• EducateUz Interactive - E-Learning programming students academy template.\n• Uzbek Devs Documentation - High fidelity speed documentation resource viewport template.";
-            break;
-          case 'contact':
-            output = "Primary Email: asliddinrashidovich7@gmail.com\nTelegram Direct Profile: t.me/asliddin_norboyev";
-            break;
-          case 'clear':
-            terminalHistory.innerHTML = "";
-            return;
-          default:
-            output = `Command parameter unrecognized: '${cmd}'. Reference 'help' command pill list options.`;
-        }
-        appendTerminalLog(rawCmd, output);
-      }
-
-      if (terminalForm && terminalInput) {
-        terminalForm.addEventListener('submit', (e) => {
-          e.preventDefault();
-          const val = terminalInput.value;
-          executeCommand(val);
-          terminalInput.value = "";
-        });
-      }
-
-      // Quick Command Pills hook
-      const pillBtns = document.querySelectorAll('.pill-cmd');
-      pillBtns.forEach(pill => {
-        pill.addEventListener('click', () => {
-          const cmd = pill.getAttribute('data-cmd');
-          executeCommand(cmd);
-        });
-      });
-
-      // Contact Form submit diagnostic success toggles
-      const contactForm = document.getElementById('contact-form');
-      const containerForm = document.getElementById('contact-form-container');
-      if (contactForm && containerForm) {
-        contactForm.addEventListener('submit', (e) => {
-          e.preventDefault();
-          const contactName = document.getElementById('contact-name').value;
-          const emailInput = document.getElementById('contact-email').value;
-          
-          containerForm.innerHTML = `
-            <div class="p-10 rounded-2xl bg-cyan-950/20 border border-cyan-500/20 flex flex-col items-center text-center shadow-lg relative overflow-hidden animate-fade-in">
-              <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-cyan-500 to-indigo-500"></div>
-              <div class="w-16 h-16 rounded-full bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400 mb-6">
-                <i data-lucide="check-circle-2" class="w-8 h-8"></i>
-              </div>
-              <h3 class="text-xl font-bold text-white mb-2">Message Transmitted!</h3>
-              <p class="text-sm text-gray-400 max-w-md leading-relaxed mb-6">
-                Tashakkur, <strong class="text-white">${contactName}</strong>! Your diagnostic service proposal was successfully routed to <span class="font-mono text-cyan-300">asliddinrashidovich7@gmail.com</span>. We will review and respond immediately.
-              </p>
-              <button onclick="window.location.reload();" class="bg-gray-900 hover:bg-gray-800 border border-gray-800 px-6 py-2.5 rounded-xl text-xs font-semibold text-gray-300">
-                Write Another Message
-              </button>
+    <!-- Project Details Modal -->
+    <div class="project-modal" id="project-modal">
+        <div class="modal-overlay" id="modal-overlay"></div>
+        <div class="modal-content card-glass">
+            <button class="modal-close" id="modal-close" aria-label="Close Modal">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            </button>
+            <div class="modal-body" id="modal-body">
+                <!-- Dynamically Populated by script.js -->
             </div>
-          `;
-          lucide.createIcons();
-        });
-      }
-    </script>
-  </body>
-</html>
+        </div>
+    </div>
 
-<!-- 
-VERIFICATION CHECKLIST FOR USER CONSTRAINTS:
-[x] 1-to-1 visual and functional replica layout matching Asliddin Norboyev web structure.
-[x] High quality real copy without generic "Lorem Ipsum" text.
-[x] Fully responsive on mobile, tablet, and desktop viewports.
-[x] Full-featured Lucide Icons integrated with auto instantiation.
-[x] Beautiful Google Fonts: (Inter & Plus Jakarta Sans display paired with JetBrains Mono for shell sandbox).
-[x] Responsive Hamburger navigation list for mobile sizes.
-[x] Real time clock working in GMT+5 Tashkent standard timezone.
-[x] Fully operational frontend skills categories filtering.
-[x] Highly operational interactive command line terminal shell emulator with pill queries.
-[x] Diagnostic validation contact message desk with dynamic visual success state toggles.
-[x] Encoded as a single combined visual and script index.html file without code abbreviations.
--->
+    <!-- Custom JS -->
+    <script src="script.js"></script>
+</body>
+</html>
